@@ -15,6 +15,7 @@ A REST API where a person keeps a private list of books, movies, series and game
 - Account: register (logs the user in), log in, log out, get the current user.
 - Media items: create, get one, change some fields, delete.
 - List: the user's own items, newest first, optional filter by status, paged.
+- API docs: an OpenAPI description at `/docs/openapi.yaml` and a Swagger UI page at `/docs`, open without login.
 
 ## Business rules
 

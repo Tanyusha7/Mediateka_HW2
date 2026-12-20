@@ -43,6 +43,10 @@ Stack: Node.js 24, Express 5, Prisma 7 with SQLite, Zod 4.
 
 The demo user has 44 media items.
 
+## API docs
+
+With the server running, open `http://localhost:3000/docs` for the Swagger UI page. It describes every endpoint, and **Try it out** sends real requests: log in as the demo user first. The page works without internet access. The raw OpenAPI file is at `http://localhost:3000/docs/openapi.yaml` (source: `docs/openapi.yaml`).
+
 ## Try it with curl
 
 The API uses a session cookie. Log in and save the cookie to `cookies.txt`:
