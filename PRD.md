@@ -49,7 +49,7 @@ Notes marked **Differs from code** describe target behavior that is not built ye
 ### List
 
 17. Order: newest first. Page size is 1 to 100, default 20. Pages start at 1.
-18. The client can sort the list by rating instead, highest or lowest first; highest first is the default direction. Items without a rating always come last. Items with the same rating, and items without a rating, are newest first. Sorting works together with the status filter and paging. An unknown sort or direction value, or a direction without sort by rating, is rejected with 400. **Differs from code:** sorting by rating is not built yet. Details: `specs/sort-by-rating.md`.
+18. The client can sort the list by rating instead, highest or lowest first; highest first is the default direction. Items without a rating always come last. Items with the same rating, and items without a rating, are newest first. Sorting works together with the status filter and paging. An unknown sort or direction value, or a direction without sort by rating, is rejected with 400. Details: `specs/sort-by-rating.md`.
 
 ## Scope
 

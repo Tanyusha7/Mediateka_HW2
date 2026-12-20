@@ -136,7 +136,13 @@ paths:
     get:
       tags: [media]
       summary: List the current user's items
-      description: Newest first. Unknown query parameters are ignored.
+      description: |
+        Newest first by default. With `sort=rating`, items are ordered by
+        rating in the `order` direction; items without a rating always come
+        last, and items with the same rating are newest first. The filter
+        picks the items, the sort orders them, then the list is split into
+        pages. Values of `sort` and `order` are case-sensitive; an empty
+        value is invalid. Unknown query parameters are ignored.
       security:
         - cookieAuth: []
       parameters:
@@ -145,6 +151,21 @@ paths:
           description: Return only items with this status.
           schema:
             $ref: "#/components/schemas/MediaStatus"
+        - name: sort
+          in: query
+          description: Sort by rating. Leave out for the newest-first order.
+          schema:
+            type: string
+            enum: [rating]
+        - name: order
+          in: query
+          description: |
+            Rating direction: `desc` is highest first, `asc` is lowest first.
+            Allowed only with `sort=rating`. With `sort=rating` and no
+            `order`, the direction is `desc`.
+          schema:
+            type: string
+            enum: [desc, asc]
         - name: page
           in: query
           schema:
@@ -166,7 +187,28 @@ paths:
               schema:
                 $ref: "#/components/schemas/MediaPage"
         "400":
-          $ref: "#/components/responses/ValidationError"
+          description: |
+            A query parameter is invalid. `errors` has one entry per
+            parameter.
+          content:
+            application/json:
+              schema:
+                $ref: "#/components/schemas/ValidationError"
+              examples:
+                invalidSort:
+                  summary: An unknown sort value
+                  value:
+                    message: 'sort: Invalid input: expected "rating"'
+                    errors:
+                      sort:
+                        - 'Invalid input: expected "rating"'
+                orderWithoutSort:
+                  summary: A direction without sort=rating
+                  value:
+                    message: "order: Order is allowed only with sort=rating"
+                    errors:
+                      order:
+                        - Order is allowed only with sort=rating
         "401":
           $ref: "#/components/responses/Unauthorized"
     post:

@@ -19,7 +19,7 @@ Done when:
 7. An unknown or empty value of `sort` or `order`, such as `sort=newest` or `sort=`, answers `400 { message, errors: { field: [messages] } }`, with the error under `sort` or `order`. Values are case-sensitive: `sort=Rating` or `order=DESC` is an unknown value.
 8. `order` sent without `sort=rating` answers `400`, with the error under `order`.
 9. Unknown query parameter names are still ignored.
-10. `docs/openapi.yaml` describes both new parameters, their allowed values and defaults, and the new `400` cases on `GET /media`.
+10. `docs/openapi.yaml` describes both new parameters, their allowed values and defaults, and the new `400` cases on `GET /media`. The `desc` default of `order` is stated in its description, not as a schema `default`: Swagger UI fills a schema default into "Try it out", which would send `order` without `sort` and get `400`.
 
 ## Edge cases
 
