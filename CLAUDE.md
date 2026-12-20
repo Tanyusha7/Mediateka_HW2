@@ -6,6 +6,7 @@ REST API for a personal list of books, movies, series and games. Express 5, Pris
 
 - `PRD.md`: product scope and business rules. Read it before you change how media items, statuses, ratings or sessions behave, and before you write tests for those rules. Where `PRD.md` and the code disagree, `PRD.md` is the target and its "Differs from code" notes say what is not built yet.
 - `ROADMAP.md`: planned tasks in priority order. Read it before you pick the next task or plan new work.
+- `specs/`: one spec per feature. Read the feature's spec before you plan, build or test that feature.
 
 ## Reuse before you write
 
