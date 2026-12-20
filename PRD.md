@@ -14,7 +14,7 @@ A REST API where a person keeps a private list of books, movies, series and game
 
 - Account: register (logs the user in), log in, log out, get the current user.
 - Media items: create, get one, change some fields, delete.
-- List: the user's own items, newest first, optional filter by status, optional sort by rating, paged.
+- List: the user's own items, newest first, optional filter by status, optional filter by type, optional sort by rating, paged.
 - API docs: an OpenAPI description at `/docs/openapi.yaml` and a Swagger UI page at `/docs`, open without login.
 
 ## Business rules
@@ -50,7 +50,8 @@ Notes marked **Differs from code** describe target behavior that is not built ye
 
 17. Order: newest first. Page size is 1 to 100, default 20. Pages start at 1.
 18. The client can sort the list by rating instead, highest or lowest first; highest first is the default direction. Items without a rating always come last. Items with the same rating, and items without a rating, are newest first. Sorting works together with the status filter and paging. An unknown sort or direction value, or a direction without sort by rating, is rejected with 400. Details: `specs/sort-by-rating.md`.
+19. The client can filter the list by one type. Without the filter, the list holds all types. The type filter works together with the status filter, the sort by rating and paging. An unknown, empty or repeated type value is rejected with 400. **Differs from code:** there is no type filter today. Details: `specs/filter-by-type.md`.
 
 ## Scope
 
-The features and rules above are the complete set. The product has no other rules or features: no filter by type, search or sort by any field other than rating, no password change, account deletion or log out from all devices, no rate limiting and no bulk session cleanup.
+The features and rules above are the complete set. The product has no other rules or features: no filter by several types at once, search or sort by any field other than rating, no password change, account deletion or log out from all devices, no rate limiting and no bulk session cleanup.
