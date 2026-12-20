@@ -50,7 +50,7 @@ Notes marked **Differs from code** describe target behavior that is not built ye
 
 17. Order: newest first. Page size is 1 to 100, default 20. Pages start at 1.
 18. The client can sort the list by rating instead, highest or lowest first; highest first is the default direction. Items without a rating always come last. Items with the same rating, and items without a rating, are newest first. Sorting works together with the status filter and paging. An unknown sort or direction value, or a direction without sort by rating, is rejected with 400. Details: `specs/sort-by-rating.md`.
-19. The client can filter the list by one type. Without the filter, the list holds all types. The type filter works together with the status filter, the sort by rating and paging. An unknown, empty or repeated type value is rejected with 400. **Differs from code:** there is no type filter today. Details: `specs/filter-by-type.md`.
+19. The client can filter the list by one type. Without the filter, the list holds all types. The type filter works together with the status filter, the sort by rating and paging. An unknown, empty or repeated type value is rejected with 400. Details: `specs/filter-by-type.md`.
 
 ## Scope
 

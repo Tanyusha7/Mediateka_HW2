@@ -139,10 +139,12 @@ paths:
       description: |
         Newest first by default. With `sort=rating`, items are ordered by
         rating in the `order` direction; items without a rating always come
-        last, and items with the same rating are newest first. The filter
-        picks the items, the sort orders them, then the list is split into
-        pages. Values of `sort` and `order` are case-sensitive; an empty
-        value is invalid. Unknown query parameters are ignored.
+        last, and items with the same rating are newest first. The `status`
+        and `type` filters work together: they pick the items, the sort
+        orders them, then the list is split into pages. Values of `status`,
+        `type`, `sort` and `order` are case-sensitive; an empty value is
+        invalid. Each parameter takes one value: a repeated `type` is
+        invalid. Unknown query parameters are ignored.
       security:
         - cookieAuth: []
       parameters:
@@ -151,6 +153,13 @@ paths:
           description: Return only items with this status.
           schema:
             $ref: "#/components/schemas/MediaStatus"
+        - name: type
+          in: query
+          description: |
+            Return only items of this type. Send it once; leave it out for
+            all types.
+          schema:
+            $ref: "#/components/schemas/MediaType"
         - name: sort
           in: query
           description: Sort by rating. Leave out for the newest-first order.
@@ -209,6 +218,22 @@ paths:
                     errors:
                       order:
                         - Order is allowed only with sort=rating
+                invalidType:
+                  summary: An unknown, empty or repeated type value
+                  value:
+                    message: 'type: Invalid option: expected one of "book"|"movie"|"series"|"game"'
+                    errors:
+                      type:
+                        - 'Invalid option: expected one of "book"|"movie"|"series"|"game"'
+                severalInvalid:
+                  summary: Several invalid parameters, one entry each
+                  value:
+                    message: 'status: Invalid option: expected one of "planned"|"in_progress"|"completed"'
+                    errors:
+                      status:
+                        - 'Invalid option: expected one of "planned"|"in_progress"|"completed"'
+                      type:
+                        - 'Invalid option: expected one of "book"|"movie"|"series"|"game"'
         "401":
           $ref: "#/components/responses/Unauthorized"
     post:

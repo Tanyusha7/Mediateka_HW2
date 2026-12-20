@@ -31,26 +31,39 @@ export const updateMediaSchema = z
 export const listMediaQuerySchema = z
   .object({
     status: mediaStatusSchema.optional(),
+    type: mediaTypeSchema.optional(),
     sort: z.enum(["rating"]).optional(),
     // No default here: the refine below must see whether the client sent it.
     order: z.enum(["desc", "asc"]).optional(),
     page: z.coerce.number().int().min(1).default(1),
     perPage: z.coerce.number().int().min(1).max(100).default(20),
   })
-  .superRefine((query, ctx) => {
-    if (query.order !== undefined && query.sort === undefined) {
-      ctx.addIssue({
-        code: "custom",
-        path: ["order"],
-        message: "Order is allowed only with sort=rating",
-      });
-    }
-  });
+  .superRefine(
+    (query, ctx) => {
+      if (query.order !== undefined && query.sort === undefined) {
+        ctx.addIssue({
+          code: "custom",
+          path: ["order"],
+          message: "Order is allowed only with sort=rating",
+        });
+      }
+    },
+    {
+      // Run even when other fields are invalid, so the client gets an error
+      // under each invalid field. Skip only when `sort` or `order` itself
+      // failed: then its value cannot be trusted here.
+      when: (payload) =>
+        !payload.issues.some(
+          (issue) => issue.path?.[0] === "sort" || issue.path?.[0] === "order",
+        ),
+    },
+  );
 
 export const mediaIdParamsSchema = z.object({
   id: z.coerce.number().int().min(1).max(2147483647),
 });
 
+export type MediaTypeValue = z.infer<typeof mediaTypeSchema>;
 export type MediaStatusValue = z.infer<typeof mediaStatusSchema>;
 export type CreateMediaInput = z.infer<typeof createMediaSchema>;
 export type UpdateMediaInput = z.infer<typeof updateMediaSchema>;

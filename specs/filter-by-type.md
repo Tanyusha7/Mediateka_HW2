@@ -24,6 +24,7 @@ Done when:
 - **No items of the chosen type.** The answer is `200` with an empty `items`, `totalItems: 0` and `totalPages: 0`, the same as any filter that matches nothing today.
 - **Item whose type changed.** PRD rule 3 lets a client change an item's type. The filter uses the item's current type.
 - **Repeated identical value.** `type=book&type=book` is a repeated `type` and answers `400` (behavior 5).
+- **Invalid `sort` together with `order`.** `sort=newest&order=asc` answers `400` with the error under `sort` only: `order` itself is a valid value, and the only problem is the `sort` value. `order` without any `sort` still gets its own error next to the errors of other fields, such as `type=comic&order=asc` (behavior 6).
 - **Another user's items.** The filter never shows another user's items (PRD rule 13); only the user's own items are filtered.
 
 ## Out of scope
